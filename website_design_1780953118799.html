@@ -1,0 +1,768 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESL Teaching Services</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;500&display=swap');
+:root {
+  --navy: #1F3A5F;
+  --coral: #FF6B6B;
+  --sand: #F5F2EA;
+  --lavender: #E5E7F0;
+  --text: #1C2340;
+  --card: #FFFFFF;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  background: linear-gradient(180deg, #F5F2EA 0%, #F4F6F8 40%, #EFF3FA 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+nav h1 {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+nav .nav-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+nav .nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+nav .nav-links a:hover {
+  color: #FFCECF;
+}
+.hero {
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(31,58,95,0.95), rgba(255, 255, 255, 0) 60%), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80') center/cover;
+  color: #fff;
+}
+.hero h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+.hero p {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.1rem;
+}
+.hero .cta {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero .cta button {
+  border: none;
+  cursor: pointer;
+  padding: 0.95rem 1.3rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.hero .cta .primary {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(255,107,107,0.35);
+}
+.hero .cta .secondary {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.6);
+}
+.hero .cta button:hover {
+  transform: translateY(-3px);
+}
+.container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.section-title h3 {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--navy);
+  font-size: 1.6rem;
+}
+.section-title span {
+  width: 30px;
+  height: 3px;
+  background: var(--coral);
+  display: inline-block;
+  border-radius: 999px;
+}
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.service-card, .testimonial-card, .resource-card, .blog-card {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 15px 40px rgba(31,58,95,0.12);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(31,58,95,0.06);
+}
+.card-heading {
+  font-family: 'Inter', sans-serif;
+  margin: 0 0 0.5rem;
+  color: var(--navy);
+}
+.service-card ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.card-highlight {
+  color: var(--coral);
+  font-weight: 600;
+}
+.badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.9);
+  color: var(--navy);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(31,58,95,0.15);
+}
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 2rem;
+  align-items: center;
+}
+.about img {
+  width: 100%;
+  border-radius: 1rem;
+  filter: saturate(1.1);
+  box-shadow: 0 15px 30px rgba(31,58,95,0.2);
+}
+.about .details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.about .details p {
+  margin: 0;
+}
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pill {
+  background: var(--lavender);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.approach {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(31,58,95,0.1);
+}
+.approach .method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.progress-bar {
+  background: #E2E6F3;
+  border-radius: 999px;
+  overflow: hidden;
+  height: 10px;
+  margin-top: 0.75rem;
+}
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: 85%;
+  background: linear-gradient(90deg, #FF6B6B, #F4C3C1);
+}
+.schedule {
+  display: grid;
+  gap: 1.5rem;
+}
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.plan-card button {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.testimonial-card blockquote {
+  margin: 0;
+  font-style: italic;
+  color: #394261;
+}
+.testimonial-author {
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+.faqs {
+  display: grid;
+  gap: 1rem;
+}
+.faq-item {
+  background: #fff;
+  padding: 1.2rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(31,58,95,0.08);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.faq-item:hover {
+  transform: translateY(-3px);
+}
+.faq-item h4 {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--navy);
+}
+.faq-answer {
+  margin-top: 0.5rem;
+  color: #3B3D57;
+  font-size: 0.95rem;
+}
+.contact-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 2rem;
+  align-items: start;
+}
+.contact-form {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px rgba(31,58,95,0.12);
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(31,58,95,0.2);
+  font-family: inherit;
+  margin-bottom: 1rem;
+  transition: border 0.3s;
+}
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--coral);
+  outline: none;
+}
+.contact-form button {
+  background: var(--coral);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact-info {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px rgba(31,58,95,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.contact-info a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+.map-card {
+  height: 200px;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, rgba(31,58,95,0.5), rgba(255,107,107,0.4)), url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1200&q=80') center/cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem;
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.3);
+}
+.resources, .blog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+}
+.resource-card a, .blog-card a {
+  color: var(--coral);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bottom-bar {
+  background: var(--sand);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4B5472;
+}
+.sticky-booking {
+  display: none;
+}
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero {
+    padding-bottom: 4rem;
+  }
+  .sticky-booking {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    color: #fff;
+    padding: 0.9rem 1rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    border-top: 3px solid var(--coral);
+    z-index: 20;
+  }
+  .sticky-booking button {
+    background: var(--coral);
+    border: none;
+    padding: 0.55rem 1rem;
+    border-radius: 0.8rem;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.toggle-wrapper button {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.dark-mode {
+  background: #0D1221;
+  color: #F1F3F8;
+}
+.dark-mode header {
+  background: #050A18;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.dark-mode .hero {
+  background: linear-gradient(135deg, rgba(5,10,24,0.95), rgba(255, 255, 255, 0) 60%), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80') center/cover;
+}
+.dark-mode .service-card, .dark-mode .testimonial-card, .dark-mode .resource-card, .dark-mode .blog-card, .dark-mode .contact-form, .dark-mode .contact-info, .dark-mode .approach {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+.dark-mode .plan-card button, .dark-mode .contact-form button {
+  background: var(--coral);
+}
+.dark-mode .faq-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.dark-mode .contact-info a {
+  color: #F8B5B5;
+}
+.dark-mode .bottom-bar {
+  background: #050A18;
+  color: rgba(255,255,255,0.7);
+}
+.hidden {
+  display: none;
+}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <h1>Global ESL Studio</h1>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#testimonials">Results</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="toggle-wrapper">
+      <span>Light / Dark</span>
+      <button id="theme-toggle" aria-label="Toggle color mode">Toggle</button>
+    </div>
+  </nav>
+</header>
+<section class="hero">
+  <div class="fade-in" style="transition-delay:0.3s;">
+    <h2>Learn English with Confidence</h2>
+    <p>Group and 1:1 ESL lessons — online or in person. Inclusive, flexible, and personalized learning paths for every stage.</p>
+    <div class="cta">
+      <button class="primary" data-target="#contact">Book a Free Consultation</button>
+      <button class="secondary" data-target="#services">View Class Options</button>
+    </div>
+  </div>
+</section>
+<div class="sticky-booking">
+  <div>
+    <strong>Ready to learn?</strong>
+    <p style="margin:0;font-size:0.85rem;">Book your trial or ask a question.</p>
+  </div>
+  <button data-target="#contact">Book Now</button>
+</div>
+<main>
+  <section id="services" class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Services</h3>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <article class="service-card fade-in">
+        <div class="badge">Group</div>
+        <h4 class="card-heading">Group Classes</h4>
+        <p>Structured levels (A1-C1) with live schedules online and in person. Practice conversation, listening, and real-life tasks with peers.</p>
+        <ul>
+          <li>Weekly live sessions (3 levels available)</li>
+          <li>Hybrid options: Zoom + local studio in Seattle, Vancouver</li>
+          <li>Levels: Beginners, Conversational, Academic</li>
+        </ul>
+      </article>
+      <article class="service-card fade-in" style="transition-delay:0.1s;">
+        <div class="badge">Individual</div>
+        <h4 class="card-heading">Individual Lessons</h4>
+        <p>Custom 1:1 coaching tailored to conversation goals, business communication, and exam prep.</p>
+        <ul>
+          <li>Conversation practice with cultural notes</li>
+          <li>Business English for meetings, presentations, interviews</li>
+          <li>Personalized feedback & weekly action steps</li>
+        </ul>
+      </article>
+      <article class="service-card fade-in" style="transition-delay:0.2s;">
+        <div class="badge">Add-ons</div>
+        <h4 class="card-heading">Add-on Modules</h4>
+        <p>Deep dives to boost exams, pronunciation, and professional fluency.</p>
+        <ul>
+          <li>IELTS/TOEFL strategies + mock tests</li>
+          <li>Pronunciation coaching with AI-assisted feedback</li>
+          <li>Business writing & email clinics</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Modalities</h3>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      <article class="service-card fade-in">
+        <h4 class="card-heading">Online</h4>
+        <p>Zoom and Google Meet sessions with collaborative digital whiteboards, shared notes, and recordings.</p>
+        <p class="card-highlight">Global learners welcome — attend from anywhere.</p>
+      </article>
+      <article class="service-card fade-in" style="transition-delay:0.1s;">
+        <h4 class="card-heading">In-Person</h4>
+        <p>Meet at community centers in Seattle & Vancouver, or request a home visit for intensive focus.</p>
+        <p>Flexible weekend intensives and post-class meetups.</p>
+      </article>
+    </div>
+  </section>
+  <section class="container about">
+    <figure class="fade-in">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Diverse students learning together">
+    </figure>
+    <div class="details fade-in" style="transition-delay:0.1s;">
+      <div class="section-title">
+        <span></span>
+        <h3>About the Teacher</h3>
+      </div>
+      <p><strong>Maria Patino</strong> — MA TESOL, CELTA, 9+ years teaching experience across North America and Europe. Believes in joyful, goal-oriented learning that honors each student's story.</p>
+      <p>Languages: English, Spanish, Portuguese. Certifications: Cambridge CELTA, IELTS examiner training, TESOL specialization.</p>
+      <div class="pill-list">
+        <span class="pill">Global Fluency</span>
+        <span class="pill">Inclusive Methods</span>
+        <span class="pill">Student-Led Goals</span>
+      </div>
+    </div>
+  </section>
+  <section id="approach" class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Approach & Curriculum</h3>
+    </div>
+    <div class="approach fade-in">
+      <p>Methodology blends communicative language teaching, task-based learning, and progress tracking through CEFR-aligned milestones. Each lesson includes warm-up, micro-lessons, real communication practice, and reflective action steps.</p>
+      <div class="method-grid">
+        <div>
+          <h4 class="card-heading">CEFR Levels</h4>
+          <p>Clear benchmarks for A1-C1, with placement test & reassessment every 12 weeks.</p>
+        </div>
+        <div>
+          <h4 class="card-heading">Materials</h4>
+          <p>Authentic texts, curated podcasts, interactive grammar labs, and digital portfolios.</p>
+        </div>
+        <div>
+          <h4 class="card-heading">Progress</h4>
+          <p>Weekly trackers, spoken & written feedback, and encouragement notes.</p>
+          <div class="progress-bar" aria-label="Progress indicator">
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="schedule" class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Schedule & Pricing</h3>
+    </div>
+    <div class="schedule">
+      <article class="service-card fade-in">
+        <h4 class="card-heading">Group Plans</h4>
+        <p>3 sessions per week + digital workbook.</p>
+        <p><strong>$180 / 4 weeks</strong> + community study hall.</p>
+        <ul>
+          <li>10% off for 2-month package</li>
+          <li>Trial lesson: $0, limited slots on Mondays</li>
+          <li>Live availability synced with Calendly</li>
+        </ul>
+      </article>
+      <article class="service-card fade-in" style="transition-delay:0.1s;">
+        <h4 class="card-heading">1:1 Coaching</h4>
+        <p>Fully customized schedule + weekly progress review.</p>
+        <p><strong>$65 / hour</strong> (bulk packages available)</p>
+        <ul>
+          <li>Package discounts (10+ lessons)</li>
+          <li>Flexible rescheduling with 24h notice</li>
+          <li>Placement test included before first lesson</li>
+        </ul>
+        <button>See Availability</button>
+      </article>
+    </div>
+  </section>
+  <section id="testimonials" class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Testimonials & Results</h3>
+    </div>
+    <div class="grid">
+      <article class="testimonial-card fade-in">
+        <blockquote>"Maria helped me pass the IELTS with a 7.5 overall score. Her sessions were always encouraging and perfectly paced."</blockquote>
+        <p class="testimonial-author">— Amina, Software Engineer</p>
+      </article>
+      <article class="testimonial-card fade-in" style="transition-delay:0.1s;">
+        <blockquote>"I now lead meetings with confidence thanks to the business English mock sessions and pronunciation work."</blockquote>
+        <p class="testimonial-author">— Roberto, Team Lead</p>
+      </article>
+      <article class="testimonial-card fade-in" style="transition-delay:0.2s;">
+        <blockquote>"Group classes kept me accountable while I prepared for my study abroad program."</blockquote>
+        <p class="testimonial-author">— Lee, University Student</p>
+      </article>
+    </div>
+  </section>
+  <section class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>FAQs</h3>
+    </div>
+    <div class="faqs">
+      <div class="faq-item fade-in">
+        <h4>Online vs In-Person?</h4>
+        <p class="faq-answer">Both formats follow the same curriculum. Online sessions offer recordings & global cohorts, while in-person classes meet at local hubs for added practice.</p>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.1s;">
+        <h4>Cancellation Policy?</h4>
+        <p class="faq-answer">Cancel or reschedule 24 hours prior with no fee. Missed lessons credit toward future sessions if notified early.</p>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.2s;">
+        <h4>Placement Testing?</h4>
+        <p class="faq-answer">Free placement test with speaking sample and grammar check. Progress assessments every 12 weeks.</p>
+      </div>
+      <div class="faq-item fade-in" style="transition-delay:0.3s;">
+        <h4>Age Groups & Materials?</h4>
+        <p class="faq-answer">Adults, teens, and young professionals. Materials include videos, podcasts, interactive quizzes, and downloadable guides.</p>
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Resources</h3>
+    </div>
+    <div class="resources">
+      <article class="resource-card fade-in">
+        <h4 class="card-heading">Free Placement Test</h4>
+        <p>Assess your level in 10 minutes with instant insights.</p>
+        <a href="#contact">Access the Test →</a>
+      </article>
+      <article class="resource-card fade-in" style="transition-delay:0.1s;">
+        <h4 class="card-heading">Downloadable Study Guides</h4>
+        <p>Conversation templates, grammar cheat sheets, and pronunciation drills.</p>
+        <a href="#">Download Guides →</a>
+      </article>
+      <article class="resource-card fade-in" style="transition-delay:0.2s;">
+        <h4 class="card-heading">Recommended Tools</h4>
+        <p>Curated apps, podcasts, and interactive dictionaries for daily practice.</p>
+        <a href="#">Explore Tools →</a>
+      </article>
+    </div>
+  </section>
+  <section class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Blog & Updates</h3>
+    </div>
+    <div class="blog">
+      <article class="blog-card fade-in">
+        <h4 class="card-heading">Study Tip: Speaking Daily</h4>
+        <p>Practice shadowing with news segments to improve fluency in bite-sized sessions.</p>
+        <a href="#">Read More →</a>
+      </article>
+      <article class="blog-card fade-in" style="transition-delay:0.1s;">
+        <h4 class="card-heading">Class Announcement</h4>
+        <p>New intermediate group class launching next Tuesday with limited seats.</p>
+        <a href="#">Join Waitlist →</a>
+      </article>
+      <article class="blog-card fade-in" style="transition-delay:0.2s;">
+        <h4 class="card-heading">Learning Strategy</h4>
+        <p>Blend deliberate practice with playful conversation for lasting retention.</p>
+        <a href="#">Discover Strategy →</a>
+      </article>
+    </div>
+  </section>
+  <section id="contact" class="container">
+    <div class="section-title">
+      <span></span>
+      <h3>Contact & Booking</h3>
+    </div>
+    <div class="contact-section">
+      <div class="contact-form fade-in">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Tell me about your goals"></textarea>
+        <button type="button">Submit & Schedule</button>
+      </div>
+      <div class="contact-info fade-in" style="transition-delay:0.1s;">
+        <p><strong>Email:</strong> hello@globalesl.studio</p>
+        <p><strong>Phone:</strong> +1 (206) 555-0143</p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/12065550143">Chat Now →</a></p>
+        <div class="map-card">
+          <p><strong>In-person hub</strong></p>
+          <p>Seattle • Vancouver • Private studio bookings available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bottom-bar">
+  <p>Accessible, responsive ESL coaching for every learner. Keyboard friendly navigation and high contrast design built in.</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const buttons = document.querySelectorAll('[data-target]');
+  buttons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      const target = document.querySelector(button.getAttribute('data-target'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  const toggle = document.getElementById('theme-toggle');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+  });
+});
+</script>
+</body>
+</html>
